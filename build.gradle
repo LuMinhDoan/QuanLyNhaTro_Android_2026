@@ -1,0 +1,27 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+plugins {
+    id 'com.android.application' version '9.3.3' apply false
+}
+
+// Keep generated Gradle files outside OneDrive, where sync or antivirus may lock them.
+def checkoutId = Integer.toHexString(rootDir.canonicalPath.hashCode())
+def localBuildRoot = new File(
+        System.getenv('LOCALAPPDATA') ?: System.getProperty('java.io.tmpdir'),
+        "QLPhongTroBuilds/${checkoutId}"
+)
+
+allprojects {
+    def moduleDirectory = project == rootProject ? 'root' : project.path.substring(1).replace(':', '/')
+    layout.buildDirectory.set(new File(localBuildRoot, moduleDirectory))
+}
+
+tasks.register('clean', Delete) {
+    delete allprojects.collect { it.layout.buildDirectory }
+}

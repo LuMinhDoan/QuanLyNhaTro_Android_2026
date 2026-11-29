@@ -1,0 +1,1164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Tonal welcome surface -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/primary_container"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="24dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@+id/ivDashboardLogo"
+                        android:layout_marginEnd="12dp"
+                        android:layout_centerVertical="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvWelcomeUser"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Xin chào, Chủ trọ"
+                            android:textColor="@color/on_primary_container"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvUserRole"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="Hôm nay"
+                            android:textColor="@color/text_secondary"
+                            android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivDashboardLogo"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/bg_icon_circle_blue"
+                        android:padding="8dp"
+                        app:srcCompat="@drawable/ic_app_logo"
+                        android:contentDescription="@string/app_name" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <!-- Content separated from welcome surface -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="24dp">
+
+                <!-- 1. THẺ CẦN CHÚ Ý (Action Items / Alerts) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAttention"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="@dimen/radius_card"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1.5dp"
+                    app:strokeColor="@color/status_maintenance_bg"
+                    app:cardBackgroundColor="@color/status_maintenance_bg"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:id="@+id/tvAttentionHeaderTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Cần chú ý (3 việc cần xử lý)"
+                                android:textColor="@color/status_maintenance_text"
+                                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Ưu tiên"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                android:textColor="@color/status_maintenance_text"
+                                android:background="@drawable/bg_badge_unpaid"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="2dp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="10dp"
+                            android:background="@color/status_maintenance_bg" />
+
+                        <!-- Item A: Hóa đơn quá hạn -->
+                        <LinearLayout
+                            android:id="@+id/layoutAttentionOverdue"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingVertical="6dp"
+                            android:minHeight="48dp" android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_icon_circle_rose"
+                                android:padding="5dp"
+                                app:srcCompat="@drawable/ic_money"
+                                app:tint="@color/status_unpaid_text"
+                                android:contentDescription="Hóa đơn quá hạn" />
+
+                            <TextView
+                                android:id="@+id/tvAttentionOverdue"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="10dp"
+                                android:text="0 hóa đơn quá hạn thanh toán"
+                                android:textColor="@color/status_unpaid_text"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                app:srcCompat="@drawable/ic_chevron_right"
+                                app:tint="@color/status_maintenance_text"
+                                android:contentDescription="Mở" />
+                        </LinearLayout>
+
+                        <LinearLayout android:id="@+id/containerAttentionOverdueDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" android:paddingStart="38dp" />
+                        <!-- Item B: Hợp đồng hết hạn trong 30 ngày -->
+                        <LinearLayout
+                            android:id="@+id/layoutAttentionContracts"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingVertical="6dp"
+                            android:minHeight="48dp" android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_icon_circle_amber"
+                                android:padding="5dp"
+                                app:srcCompat="@drawable/ic_contracts"
+                                app:tint="@color/status_maintenance_text"
+                                android:contentDescription="Hợp đồng sắp hết hạn" />
+
+                            <TextView
+                                android:id="@+id/tvAttentionContracts"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="10dp"
+                                android:text="0 hợp đồng hết hạn trong 30 ngày"
+                                android:textColor="@color/status_maintenance_text"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                app:srcCompat="@drawable/ic_chevron_right"
+                                app:tint="@color/status_maintenance_text"
+                                android:contentDescription="Mở" />
+                        </LinearLayout>
+
+                        <LinearLayout android:id="@+id/containerAttentionContractDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" android:paddingStart="38dp" />
+                        <!-- Item C: Phòng chưa ghi điện nước -->
+                        <LinearLayout
+                            android:id="@+id/layoutAttentionMeters"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingVertical="6dp"
+                            android:minHeight="48dp" android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_icon_circle_blue"
+                                android:padding="5dp"
+                                app:srcCompat="@drawable/ic_electric"
+                                app:tint="@color/primary"
+                                android:contentDescription="Chưa ghi điện nước" />
+
+                            <TextView
+                                android:id="@+id/tvAttentionMeters"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="10dp"
+                                android:text="0 phòng chưa ghi điện nước tháng này"
+                                android:textColor="?attr/colorPrimary"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                app:srcCompat="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorPrimary"
+                                android:contentDescription="Mở" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@+id/containerAttentionMeterDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" android:paddingStart="38dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 2. BỘ CHỌN KỲ / THÁNG (‹ Tháng MM/YYYY ›) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPeriodSelector"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="@dimen/radius_card"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPrevMonth"
+                            style="@style/Widget.Material3.Button.IconButton"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            app:icon="@drawable/ic_chevron_left"
+                            app:iconTint="@color/primary"
+                            android:contentDescription="Tháng trước" />
+
+                        <LinearLayout
+                            android:id="@+id/layoutPeriodCenter"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:minHeight="48dp" android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground">
+
+                            <TextView
+                                android:id="@+id/tvSelectedPeriod"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tháng 10/2026"
+                                android:textColor="@color/primary"
+                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvPeriodHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:text="Chạm để chọn tháng"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                android:textColor="@color/text_muted"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnNextMonth"
+                            style="@style/Widget.Material3.Button.IconButton"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            app:icon="@drawable/ic_chevron_right"
+                            app:iconTint="@color/primary"
+                            android:contentDescription="Tháng sau" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 3. TÀI CHÍNH KỲ NÀY: ĐÃ THU & NỢ CHƯA THU (Clickable Cards) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Thẻ Đã thu được -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardCollectedRevenue"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:minHeight="48dp" android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        app:cardCornerRadius="@dimen/radius_card"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/divider"
+                        app:cardBackgroundColor="@color/surface">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_centerVertical="true"
+                                    android:text="Đã thu được"
+                                    android:textColor="@color/text_secondary"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
+                                    android:layout_alignParentEnd="true"
+                                    android:background="@drawable/bg_icon_circle_green"
+                                    android:padding="6dp"
+                                    app:srcCompat="@drawable/ic_trending_up"
+                                    app:tint="@color/status_paid_text"
+                                    android:contentDescription="Đã thu" />
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/tvTotalRevenue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="-- đ"
+                                android:textColor="@color/status_paid_text"
+                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvRevenuePeriod"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="Kỳ Tháng 10/2026"
+                                android:textColor="@color/text_muted"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Xem hóa đơn ›"
+                                android:textColor="@color/status_paid_text"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Thẻ Nợ chưa thu -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardUnpaidDebt"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:minHeight="48dp" android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        app:cardCornerRadius="@dimen/radius_card"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1.5dp"
+                        app:strokeColor="@color/status_unpaid_bg"
+                        app:cardBackgroundColor="@color/surface">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_centerVertical="true"
+                                    android:text="Nợ chưa thu"
+                                    android:textColor="@color/status_unpaid_text"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
+                                    android:layout_alignParentEnd="true"
+                                    android:background="@drawable/bg_icon_circle_rose"
+                                    android:padding="6dp"
+                                    app:srcCompat="@drawable/ic_money"
+                                    app:tint="@color/status_unpaid_text"
+                                    android:contentDescription="Chưa thu" />
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/tvUnpaidDebt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="-- đ"
+                                android:textColor="@color/status_unpaid_text"
+                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvDebtPeriod"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="Kỳ Tháng 10/2026"
+                                android:textColor="@color/text_muted"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Thu nợ ngay ›"
+                                android:textColor="@color/status_unpaid_text"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+
+                <!-- 4. GỘP THÀNH THẺ Tình trạng phòng (Clickable Card) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardRoomOccupancy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:minHeight="48dp" android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardCornerRadius="@dimen/radius_card"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentStart="true"
+                                android:layout_toStartOf="@+id/btnViewEmptyRooms"
+                                android:layout_marginEnd="8dp"
+                                android:layout_centerVertical="true"
+                                android:text="Tình trạng phòng"
+                                android:textColor="@color/text_secondary"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                android:letterSpacing="0.06"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnViewEmptyRooms"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:text="Xem phòng trống ›"
+                                android:textColor="@color/primary"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                android:textStyle="bold" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/tvOccupancyRatio"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="-- phòng đang thuê (--%)"
+                            android:textColor="@color/text_primary"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                            android:textStyle="bold" />
+
+                        <!-- Thanh tiến độ tỷ lệ lấp đầy -->
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/pbOccupancy"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:progress="0"
+                            app:trackThickness="8dp"
+                            app:trackCornerRadius="4dp"
+                            app:trackColor="?attr/colorOutlineVariant"
+                            app:indicatorColor="@color/primary" />
+
+                        <TextView
+                            android:id="@+id/tvOccupancyBreakdown"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="-- phòng trống · -- phòng bảo trì"
+                            android:textColor="@color/text_muted"
+                            android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 5. HÀNG 4 Ô NHỎ TỔNG QUAN (Thay thế 3 dòng bullet emoji cũ) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Tổng quan quản lý"
+                    android:textColor="@color/text_secondary"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:letterSpacing="0.06"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <!-- Ô 1: Tổng số phòng -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardStatRooms"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="3dp"
+                        android:minHeight="48dp" android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        app:cardCornerRadius="@dimen/radius_card"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/divider"
+                        app:cardBackgroundColor="@color/surface">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="10dp"
+                            android:paddingHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                app:srcCompat="@drawable/ic_rooms"
+                                app:tint="@color/primary"
+                                android:contentDescription="Phòng" />
+
+                            <TextView
+                                android:id="@+id/tvStatRooms"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="--"
+                                android:textColor="@color/text_primary"
+                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:gravity="center"
+                                android:textAlignment="center"
+                                android:lines="2"
+                                android:text="Tổng phòng"
+                                android:textColor="@color/text_muted"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Ô 2: Phòng bảo trì -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardStatMaintenance"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="3dp"
+                        android:minHeight="48dp" android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        app:cardCornerRadius="@dimen/radius_card"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/divider"
+                        app:cardBackgroundColor="@color/surface">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="10dp"
+                            android:paddingHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                app:srcCompat="@drawable/ic_server"
+                                app:tint="?attr/colorPrimary"
+                                android:contentDescription="Bảo trì" />
+
+                            <TextView
+                                android:id="@+id/tvStatMaintenance"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="--"
+                                android:textColor="@color/text_primary"
+                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:gravity="center"
+                                android:textAlignment="center"
+                                android:lines="2"
+                                android:text="Bảo trì"
+                                android:textColor="@color/text_muted"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Ô 3: Hợp đồng -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardStatContracts"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="3dp"
+                        android:minHeight="48dp" android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        app:cardCornerRadius="@dimen/radius_card"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/divider"
+                        app:cardBackgroundColor="@color/surface">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="10dp"
+                            android:paddingHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                app:srcCompat="@drawable/ic_contracts"
+                                app:tint="?attr/colorPrimary"
+                                android:contentDescription="Hợp đồng" />
+
+                            <TextView
+                                android:id="@+id/tvStatContracts"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="--"
+                                android:textColor="@color/text_primary"
+                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:gravity="center"
+                                android:textAlignment="center"
+                                android:lines="2"
+                                android:text="Hợp đồng"
+                                android:textColor="@color/text_muted"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Ô 4: Khách thuê -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardStatTenants"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginStart="3dp"
+                        android:minHeight="48dp" android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        app:cardCornerRadius="@dimen/radius_card"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/divider"
+                        app:cardBackgroundColor="@color/surface">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="10dp"
+                            android:paddingHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                app:srcCompat="@drawable/ic_tenants"
+                                app:tint="@color/status_available_text"
+                                android:contentDescription="Khách thuê" />
+
+                            <TextView
+                                android:id="@+id/tvStatTenants"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="--"
+                                android:textColor="@color/text_primary"
+                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:gravity="center"
+                                android:textAlignment="center"
+                                android:lines="2"
+                                android:text="Khách thuê"
+                                android:textColor="@color/text_muted"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+
+                <!-- 6. QUY TRÌNH HÀNG THÁNG & THAO TÁC NHANH -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Thu tiền hàng tháng"
+                    android:textColor="@color/text_secondary"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:letterSpacing="0.06"
+                    android:textStyle="bold" />
+
+                <!-- Hàng 1: Quy trình 3 bước cốt lõi: Ghi điện nước -> Lập hóa đơn -> Thu tiền -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Bước 1: Ghi điện nước -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickMeter"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="4dp"
+                        android:gravity="center"
+                        android:text="1. Điện nước"
+                        android:textColor="@color/status_maintenance_text"
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:icon="@drawable/ic_electric"
+                        app:iconTint="?attr/colorPrimary"
+                        app:iconSize="16dp"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:backgroundTint="?attr/colorSecondaryContainer"
+                        app:strokeColor="@color/status_maintenance_bg"
+                        app:strokeWidth="1.2dp"
+                        app:cornerRadius="@dimen/radius_button" />
+
+                    <!-- Bước 2: Lập hóa đơn -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickInvoice"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="4dp"
+                        android:gravity="center"
+                        android:text="2. Hóa đơn"
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:icon="@drawable/ic_invoices"
+                        app:iconTint="?attr/colorPrimary"
+                        app:iconSize="16dp"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:backgroundTint="?attr/colorSecondaryContainer"
+                        app:strokeColor="?attr/colorOutlineVariant"
+                        app:strokeWidth="1.5dp"
+                        app:cornerRadius="@dimen/radius_button" />
+
+                    <!-- Bước 3: Thu tiền -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickCollectMoney"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="4dp"
+                        android:gravity="center"
+                        android:text="3. Thu tiền"
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:icon="@drawable/ic_money"
+                        app:iconTint="?attr/colorPrimary"
+                        app:iconSize="16dp"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:backgroundTint="?attr/colorSecondaryContainer"
+                        app:strokeColor="?attr/colorOutlineVariant"
+                        app:strokeWidth="1.2dp"
+                        app:cornerRadius="@dimen/radius_button" />
+                </LinearLayout>
+
+                <!-- Hàng 2: Thao tác quản lý thường dùng: Tạo HĐ / Thêm Khách / Dịch vụ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <!-- Tạo hợp đồng -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickContract"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="4dp"
+                        android:gravity="center"
+                        android:text="Tạo hợp đồng"
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:icon="@drawable/ic_contracts"
+                        app:iconTint="?attr/colorPrimary"
+                        app:iconSize="16dp"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:backgroundTint="?attr/colorSecondaryContainer"
+                        app:strokeColor="?attr/colorOutlineVariant"
+                        app:strokeWidth="1.2dp"
+                        app:cornerRadius="@dimen/radius_button" />
+
+                    <!-- Thêm khách -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickTenant"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="4dp"
+                        android:gravity="center"
+                        android:text="Thêm khách"
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:icon="@drawable/ic_tenants"
+                        app:iconTint="?attr/colorPrimary"
+                        app:iconSize="16dp"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:backgroundTint="?attr/colorSecondaryContainer"
+                        app:strokeColor="?attr/colorOutlineVariant"
+                        app:strokeWidth="1.2dp"
+                        app:cornerRadius="@dimen/radius_button" />
+
+                    <!-- Bảng dịch vụ -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickService"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="4dp"
+                        android:gravity="center"
+                        android:text="Dịch vụ"
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:icon="@drawable/ic_server"
+                        app:iconTint="?attr/colorPrimary"
+                        app:iconSize="16dp"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:backgroundTint="?attr/colorSecondaryContainer"
+                        app:strokeColor="?attr/colorOutlineVariant"
+                        app:strokeWidth="1.2dp"
+                        app:cornerRadius="@dimen/radius_button" />
+                </LinearLayout>
+
+                <!-- 7. Doanh thu theo thời gian THEO THÁNG (MPAndroidChart) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Doanh thu theo thời gian"
+                    android:textColor="@color/text_secondary"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:letterSpacing="0.06"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardRevenueChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="@dimen/radius_card"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <!-- Chart Header: Title & Month Filter Toggle -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentStart="true"
+                                android:layout_toStartOf="@+id/toggleMonthRange"
+                                android:layout_marginEnd="8dp"
+                                android:layout_centerVertical="true"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvChartTitle"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Doanh thu thực nhận"
+                                    android:textColor="@color/text_primary"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvChartSubtitle"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Đơn vị: Triệu VNĐ (tr)"
+                                    android:textColor="@color/text_muted"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                            </LinearLayout>
+
+                            <!-- Toggle 6 tháng vs 12 tháng -->
+                            <com.google.android.material.button.MaterialButtonToggleGroup
+                                android:id="@+id/toggleMonthRange"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                app:singleSelection="true"
+                                app:selectionRequired="true">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnRange6Months"
+                                    style="@style/Widget.Material3.Button.OutlinedButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="48dp"
+                                    android:paddingHorizontal="10dp"
+                                    android:paddingVertical="0dp"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp"
+                                    android:text="6T"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                    android:checked="true" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnRange12Months"
+                                    style="@style/Widget.Material3.Button.OutlinedButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="48dp"
+                                    android:paddingHorizontal="10dp"
+                                    android:paddingVertical="0dp"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp"
+                                    android:text="12T"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+                            </com.google.android.material.button.MaterialButtonToggleGroup>
+                        </RelativeLayout>
+
+                        <!-- Chart Container -->
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="220dp"
+                            android:layout_marginTop="12dp">
+
+                            <com.github.mikephil.charting.charts.BarChart
+                                android:id="@+id/barChartRevenue"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                            <ProgressBar
+                                android:id="@+id/pbChartLoading"
+                                android:layout_width="36dp"
+                                android:layout_height="48dp"
+                                android:layout_gravity="center"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/tvChartEmpty"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="Chưa có dữ liệu thanh toán"
+                                android:textColor="@color/text_muted"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                                android:visibility="gone" />
+                        </FrameLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

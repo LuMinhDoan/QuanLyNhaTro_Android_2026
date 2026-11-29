@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background">
+    <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:background="@color/primary" app:title="Thanh toán theo tháng" app:titleTextColor="@color/text_white" app:navigationIcon="@drawable/ic_arrow_back" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/tvStatementContract" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" android:padding="8dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnFromMonth" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Từ tháng" android:textAllCaps="false" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnToMonth" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="Đến tháng" android:textAllCaps="false" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Theo kỳ hóa đơn của hợp đồng này. Ngày nộp tiền có thể thuộc tháng khác." android:textSize="12sp" android:textColor="@color/text_secondary" />
+            <ProgressBar android:id="@+id/progressStatement" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_margin="16dp" android:visibility="gone" />
+            <TextView android:id="@+id/tvStatementError" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:textColor="@color/status_unpaid_text" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnRetryStatement" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tải lại" android:textAllCaps="false" android:visibility="gone" />
+            <LinearLayout android:id="@+id/statementContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:cardCornerRadius="@dimen/radius_card" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="@color/divider" app:cardBackgroundColor="@color/surface">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                        <TextView android:id="@+id/tvStatementInvoiced" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvStatementPaid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/status_available_text" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvStatementDebt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/status_unpaid_text" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvStatementCredit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/text_secondary" android:textSize="12sp" android:visibility="gone" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Tiền cọc được theo dõi riêng, không cộng vào tiền thuê đã thu." android:textSize="12sp" android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thanh toán theo tháng" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="18sp" android:layout_marginTop="24dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Vuốt ngang để xem đủ cột · Chạm vào tháng để xem các lần nộp tiền" android:textColor="@color/text_secondary" android:textSize="12sp" android:layout_marginTop="6dp" />
+                <TextView android:id="@+id/tvStatementEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chưa có hóa đơn trong khoảng thời gian này." android:padding="12dp" android:textColor="@color/text_secondary" android:visibility="gone" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="@dimen/radius_card" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="@color/divider" app:cardBackgroundColor="@color/surface">
+                    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+                        <TableLayout android:id="@+id/tableStatement" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="8dp" />
+                    </HorizontalScrollView>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnPrintStatement" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="20dp" android:text="In / Lưu PDF" android:textAllCaps="false" android:enabled="false" android:backgroundTint="@color/primary" app:cornerRadius="@dimen/radius_button" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

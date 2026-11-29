@@ -1,0 +1,90 @@
+HƯỚNG DẪN KHỞI ĐỘNG VÀ CHẠY QLPHONGTRO V2
+
+1. CHUẨN BỊ (LẦN ĐẦU)
+- Giải nén toàn bộ dự án vào một thư mục trên máy tính.
+- Cài Docker Desktop, mở và đợi Docker Engine hoạt động.
+- Cần Internet lần đầu để tải Docker images và các thư viện.
+- Nếu chạy mã nguồn: cài Android Studio và Android SDK Platform 34.
+- Nếu cài APK: dùng điện thoại/máy ảo Android 7.0 trở lên.
+
+2. KHỞI ĐỘNG DATABASE VÀ BACKEND
+- Mở Terminal/PowerShell trong thư mục chứa docker-compose.yml.
+- Chạy:
+  docker compose up -d --build db backend
+- Đợi hoàn thành rồi xem trạng thái:
+  docker compose ps
+- Database và backend cần ở trạng thái đang chạy; database cần healthy.
+- Giữ Docker Desktop hoạt động trong suốt thời gian dùng ứng dụng.
+
+3. NẠP DỮ LIỆU ĐÃ SAO LƯU (CHỈ LẦN ĐẦU, DATABASE MỚI/TRỐNG)
+- File qlphongtro.sql phải là bản backup Plain, Only data và xuất thành công.
+- Đặt file qlphongtro.sql cùng thư mục với docker-compose.yml.
+- Tại Terminal ở bước 2, chạy lần lượt:
+  docker cp .\qlphongtro.sql qlphongtro_db:/tmp/qlphongtro.sql
+  docker exec qlphongtro_db psql -v ON_ERROR_STOP=1 -U postgres -d qlphongtro -f /tmp/qlphongtro.sql
+- Nếu có ERROR, dừng và kiểm tra; không chạy lại liên tục hoặc xóa database.
+- Không nạp lại nếu database đã có dữ liệu: có thể trùng khóa/bản ghi.
+- Không cần cài pgAdmin để chạy dự án. pgAdmin chỉ dùng khi muốn xem database.
+
+4A. CÁCH 1: CÀI VÀ CHẠY FILE APK
+- Chép QLPhongTro.apk sang điện thoại Android hoặc kéo vào máy ảo.
+- Cài đặt; cho phép cài ứng dụng từ nguồn này nếu Android yêu cầu.
+- Mở ứng dụng, chọn “Cấu hình máy chủ API” tại màn hình đăng nhập.
+- Nếu điện thoại kết nối cùng Wi-Fi với máy chạy Docker:
+  + Chạy ipconfig trên máy tính, tìm IPv4 của kết nối Wi-Fi đang dùng.
+  + Nhập API theo mẫu: http://192.168.1.10:5000/api/
+    (Thay 192.168.1.10 bằng IPv4 thực tế của máy tính.)
+  + Cho phép backend/cổng TCP 5000 qua Windows Firewall trên mạng riêng.
+  + Không dùng 127.0.0.1 trên điện thoại trong cách kết nối Wi-Fi này.
+- Nếu dùng máy ảo hoặc điện thoại USB có ADB: xem bước 5.
+- Lưu cấu hình API rồi đăng nhập bằng tài khoản trong bản backup.
+
+4B. CÁCH 2: CHẠY MÃ NGUỒN BẰNG ANDROID STUDIO
+- Mở Android Studio > Open, chọn thư mục chứa settings.gradle.
+- Nếu local.properties chứa đường dẫn SDK của máy người gửi, xóa file đó
+  trên bản dự án đã giải nén; cấu hình Android SDK của máy mình khi được hỏi.
+- Đợi Gradle Sync hoàn thành, cài SDK Platform 34 nếu được yêu cầu.
+- Dùng Gradle JDK đi kèm Android Studio; cập nhật Android Studio nếu phiên
+  bản đang dùng không hỗ trợ Gradle/Android Gradle Plugin của dự án.
+- Tạo/bật máy ảo trong Device Manager, hoặc cắm điện thoại USB và bật
+  USB debugging; chấp nhận thông báo cấp quyền trên điện thoại.
+- Thực hiện bước 5 để kết nối API qua ADB.
+- Chọn cấu hình “app”, chọn thiết bị, nhấn Run (tam giác xanh).
+- Không cần nhấn Debug để chạy demo thông thường.
+- Trong app, chọn API http://127.0.0.1:5000/api/ rồi đăng nhập.
+
+5. KẾT NỐI THIẾT BỊ QUA ADB (DÙNG CHO CẢ HAI CÁCH)
+- Bật máy ảo hoặc kết nối điện thoại USB trước.
+- Nếu Android SDK nằm ở vị trí mặc định, chạy CHAY_DEMO_LOCAL.bat.
+  File này khởi động backend/database và chuyển tiếp cổng 5000 qua ADB.
+- Nếu file báo không tìm thấy ADB, mở Terminal tại thư mục platform-tools
+  trong Android SDK rồi chạy:
+  .\adb.exe devices
+  .\adb.exe reverse tcp:5000 tcp:5000
+- Nếu có nhiều thiết bị, chỉ định serial thiết bị:
+  .\adb.exe -s SERIAL reverse tcp:5000 tcp:5000
+- Khi dùng ADB reverse, API trong app là http://127.0.0.1:5000/api/.
+- Có thể phải chạy lại ADB reverse sau khi khởi động lại/ngắt kết nối thiết bị.
+
+6. NHỮNG LẦN CHẠY TIẾP THEO
+1) Mở Docker Desktop và đợi Engine hoạt động.
+2) Chạy docker compose up -d db backend tại thư mục dự án.
+3) Bật máy ảo/cắm điện thoại; chạy CHAY_DEMO_LOCAL.bat nếu dùng ADB.
+4) Mở APK đã cài, hoặc nhấn Run trong Android Studio.
+5) Kiểm tra đúng địa chỉ API và đăng nhập.
+- Không cần nạp lại SQL ở bước 3.
+- Nếu vừa sửa mã backend, dùng docker compose up -d --build db backend.
+
+7. TẮT HỆ THỐNG
+- Đóng app/máy ảo, tại thư mục dự án chạy:
+  docker compose stop
+- Lệnh này giữ lại dữ liệu.
+- Không dùng docker compose down -v: tùy chọn -v xóa volume dữ liệu.
+
+LƯU Ý
+- Database nằm trong Docker volume, không nằm trong APK hay mã nguồn ZIP.
+- File SQL là dữ liệu tại thời điểm backup. Sau khi khôi phục trên máy khác,
+  dữ liệu hai máy độc lập, không tự đồng bộ với nhau.
+- Backend và database phải chạy thì app mới truy cập được dữ liệu.
+- Chỉ chia sẻ công khai bản backup chứa dữ liệu giả; tài khoản, thông tin khách
+  thuê và cấu hình bí mật cần được kiểm tra trước khi đưa lên GitHub.

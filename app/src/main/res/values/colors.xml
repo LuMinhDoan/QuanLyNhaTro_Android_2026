@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Primary Colors (Modern Indigo/Royal Blue) -->
+    <color name="primary">#35649A</color>
+    <color name="primary_dark">#244B78</color>
+    <color name="primary_light">#759DCC</color>
+    <color name="primary_gradient_start">#1E3A8A</color>
+    <color name="primary_gradient_end">#2563EB</color>
+    <color name="text_on_gradient_muted">#BFDBFE</color>
+    <color name="primary_container">#E4EFFF</color>
+    <color name="on_primary_container">#183C64</color>
+
+    <!-- Secondary & Accent -->
+    <color name="secondary">#0D9488</color>
+    <color name="secondary_container">#CCFBF1</color>
+    <color name="accent">#6366F1</color>
+
+    <!-- Background & Surface -->
+    <color name="background">#F7F9FD</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EDF3FA</color>
+    <color name="divider">#DCE4EF</color>
+    <color name="card_stroke">#CBD5E1</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#1A2636</color>
+    <color name="text_secondary">#4C5D73</color>
+    <color name="text_muted">#596B80</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <!-- Status Colors: Room & Invoices (Curated pastel backgrounds & strong foregrounds) -->
+    <color name="status_available_bg">#DCFCE7</color>
+    <color name="status_available_text">#15803D</color>
+
+    <color name="status_occupied_bg">#DBEAFE</color>
+    <color name="status_occupied_text">#1D4ED8</color>
+
+    <color name="status_maintenance_bg">#FEF3C7</color>
+    <color name="status_maintenance_text">#B45309</color>
+
+    <color name="status_unpaid_bg">#FEE2E2</color>
+    <color name="status_unpaid_text">#B91C1C</color>
+
+    <color name="status_partial_bg">#FEF9C3</color>
+    <color name="status_partial_text">#A16207</color>
+
+    <color name="status_paid_bg">#DCFCE7</color>
+    <color name="status_paid_text">#15803D</color>
+
+    <!-- Icon Tints -->
+    <color name="icon_electric">#F59E0B</color>
+    <color name="icon_water">#0284C7</color>
+    <color name="icon_internet">#6366F1</color>
+    <color name="icon_trash">#10B981</color>
+    <color name="icon_bike">#EC4899</color>
+</resources>
